@@ -1,72 +1,26 @@
 require_relative "../lib/private_strategy"
 
 class Convert2magic < Formula
-  desc "Modern Python video conversion tool with professional FFmpeg presets"
+  include Language::Python::Virtualenv
+
+  desc "Convert video, audio and image sequences with ffmpeg presets (putzfimmel's conversion engine)"
   homepage "https://github.com/finally-studio/convert2magic"
-  version "1.3.2"
+  version "2.0.0"
   license "MIT"
 
-  url "https://github.com/finally-studio/convert2magic/releases/download/v1.3.2/convert2magic.tar.gz",
+  url "https://github.com/finally-studio/convert2magic/releases/download/v2.0.0/convert2magic.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "1d2bac56be15cd9a86f8d52b486a3403f25ad0e594b614b88eead9f2b340a210"
+  sha256 "2ebcbc1f63be611d1f97128c6125e82f4adf482009409db0de495368776878df"
 
-  depends_on "python@3.11"
   depends_on "ffmpeg"
+  depends_on "python@3.13"
 
   def install
-    python3 = Formula["python@3.11"].opt_bin/"python3.11"
-
-    # Install source files to libexec directory
-    libexec.install Dir["*"]
-
-    # Install Python dependencies using the pinned interpreter's pip
-    system python3, "-m", "pip", "install", "--target=#{libexec}/lib", "click>=8.0.0", "PyYAML>=6.0"
-
-    # Create a proper wrapper script that works with Homebrew layout
-    (bin/"convert2magic").write <<~EOS
-      #!#{python3}
-      import sys
-      import os
-      from pathlib import Path
-
-      # Add Homebrew-installed dependencies to Python path
-      libexec_lib = "#{libexec}/lib"
-      libexec_root = "#{libexec}"
-
-      sys.path.insert(0, libexec_lib)
-      sys.path.insert(0, libexec_root)
-
-      # Change to libexec directory for relative imports
-      os.chdir(libexec_root)
-
-      if __name__ == '__main__':
-          try:
-              import convert2magic
-              convert2magic.main()
-          except ImportError as e:
-              print(f"Error: Could not import convert2magic module: {e}", file=sys.stderr)
-              sys.exit(1)
-          except Exception as e:
-              print(f"Error: {e}", file=sys.stderr)
-              sys.exit(1)
-    EOS
-
-    chmod 0755, bin/"convert2magic"
-  end
-
-  def caveats
-    <<~EOS
-      convert2magic requires FFmpeg to be installed and available in PATH.
-
-      Usage examples:
-        convert2magic -p h264 input.mov
-        convert2magic -p h264_proxy --ffmpeg-opts "-ss 00:01:30 -t 30" input.mov
-        convert2magic -p h264 --dry-run input.mov
-    EOS
+    virtualenv_install_with_resources
   end
 
   test do
-    system "#{bin}/convert2magic", "--help"
-    system "ffmpeg", "-version"
+    assert_match "convert2magic #{version}", shell_output("#{bin}/convert2magic --version")
+    assert_match "h264", shell_output("#{bin}/convert2magic --list-presets")
   end
 end
