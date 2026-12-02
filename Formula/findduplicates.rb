@@ -5,12 +5,12 @@ class Findduplicates < Formula
 
   desc "Fast duplicate file and folder finder with combinable matching criteria"
   homepage "https://github.com/finally-studio/findduplicates"
-  version "1.2.0"
+  version "1.2.1"
   license "MIT"
 
-  url "https://github.com/finally-studio/findduplicates/releases/download/v1.2.0/findduplicates.tar.gz",
+  url "https://github.com/finally-studio/findduplicates/releases/download/v1.2.1/findduplicates.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "3dffd50a5a9dce3a9fe618f9c2819629c96a92555c4a92d9a87bf735aa9d95c5"
+  sha256 "7fdc373c56c076d36dc8cac11fb7a446f4e6c50289bd6028f341d85ae5652a6c"
 
   depends_on "python@3.13"
 
