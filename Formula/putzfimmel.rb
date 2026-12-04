@@ -5,18 +5,26 @@ class Putzfimmel < Formula
 
   desc "Tidy up project folders: pack, unpack, sweep and convert footage"
   homepage "https://github.com/finally-studio/putzfimmel"
-  version "0.7.1"
+  version "0.8.0"
   license "MIT"
 
-  url "https://github.com/finally-studio/putzfimmel/releases/download/v0.7.1/putzfimmel.tar.gz",
+  url "https://github.com/finally-studio/putzfimmel/releases/download/v0.8.0/putzfimmel.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "ffe4a2ef8df54b60572b07e1cec346421edf5505976cdcbc6749fa17524af0a8"
+  sha256 "2b6d8d354bea1979adb6c3191c3459efb31f8b35ab098d319c366d3a8b801f64"
 
   depends_on "ffmpeg"
   depends_on "gpac" # MP4Box: `inspect` reads the mp4 colr atom with it
   depends_on "mediainfo" # `inspect` dumps the real VUI with it
   depends_on "python@3.13"
   depends_on "zstd"
+
+  # The conversion engine; not a pyproject dependency on purpose (the name is not ours on PyPI).
+  # Blackmagic RAW sources also need finally-studio/tap/braw (optional; `fimmel doctor` reports it).
+  resource "convert2magic" do
+    url "https://github.com/finally-studio/convert2magic/releases/download/v2.1.0/convert2magic.tar.gz",
+        using: GitHubPrivateRepositoryReleaseDownloadStrategy
+    sha256 "b9251b690160b8822f53de28d401039c007174b145ac3ff8fb8a4186e9d3745d"
+  end
 
   def install
     virtualenv_install_with_resources
