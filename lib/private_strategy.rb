@@ -7,7 +7,6 @@ class GitHubPrivateRepositoryDownloadStrategy < CurlDownloadStrategy
   def initialize(url, name, version, **meta)
     super
     parse_url_pattern
-    set_github_token
   end
 
   def parse_url_pattern
@@ -19,7 +18,7 @@ class GitHubPrivateRepositoryDownloadStrategy < CurlDownloadStrategy
   end
 
   def download_url
-    "https://#{@github_token}@github.com/#{@owner}/#{@repo}/#{@filepath}"
+    "https://#{github_token}@github.com/#{@owner}/#{@repo}/#{@filepath}"
   end
 
   private
@@ -28,14 +27,20 @@ class GitHubPrivateRepositoryDownloadStrategy < CurlDownloadStrategy
     curl_download download_url, to: temporary_path, timeout: timeout
   end
 
-  def set_github_token
-    @github_token = ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", nil)
-    if @github_token.blank?
-      raise CurlDownloadStrategyError,
-            "HOMEBREW_GITHUB_API_TOKEN is required to install from this tap."
-    end
+  # Looked up when a download actually happens, not in initialize: Homebrew's
+  # build child process scrubs HOMEBREW_GITHUB_API_TOKEN from its environment and
+  # constructs the downloader again for resources the parent already fetched.
+  def github_token
+    @github_token ||= begin
+      token = ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", nil)
+      if token.blank?
+        raise CurlDownloadStrategyError,
+              "HOMEBREW_GITHUB_API_TOKEN is required to install from this tap."
+      end
 
-    validate_github_repository_access!
+      validate_github_repository_access!
+      token
+    end
   end
 
   def validate_github_repository_access!
@@ -69,7 +74,7 @@ class GitHubPrivateRepositoryReleaseDownloadStrategy < GitHubPrivateRepositoryDo
   # rather than the binary, and the sha256 check fails with a confusing mismatch.
   def _fetch(url:, resolved_url:, timeout:)
     curl_download download_url,
-                  "--header", "Authorization: Bearer #{@github_token}",
+                  "--header", "Authorization: Bearer #{github_token}",
                   "--header", "Accept: application/octet-stream",
                   to:         temporary_path,
                   timeout:    timeout
