@@ -6,7 +6,7 @@ class Putzfimmel < Formula
   desc "Tidy up project folders: pack, unpack, sweep and convert footage"
   homepage "https://github.com/finally-studio/putzfimmel"
   version "0.8.2"
-  revision 1
+  revision 2
   license "MIT"
 
   url "https://github.com/finally-studio/putzfimmel/releases/download/v0.8.2/putzfimmel.tar.gz",
@@ -22,9 +22,9 @@ class Putzfimmel < Formula
   # The conversion engine; not a pyproject dependency on purpose (the name is not ours on PyPI).
   # Blackmagic RAW sources also need finally-studio/tap/braw (optional; `fimmel doctor` reports it).
   resource "convert2magic" do
-    url "https://github.com/finally-studio/convert2magic/releases/download/v2.1.3/convert2magic.tar.gz",
+    url "https://github.com/finally-studio/convert2magic/releases/download/v2.1.4/convert2magic.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "477c2a8cea979bcb49b31195f76e7012787ef82bfd7c1372726e129c6424aa2a"
+    sha256 "ec87d27c3a5d1a8e93181874c488b9970eb42a9c3d2ada705d62ed84362dad90"
   end
 
   def install
