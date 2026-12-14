@@ -3,12 +3,12 @@ require_relative "../lib/private_strategy"
 class Looper < Formula
   desc "Flexible batch file processor with dynamic placeholders for command templates"
   homepage "https://github.com/finally-studio/looper"
-  version "1.3.10"
+  version "1.3.11"
   license "MIT"
 
-  url "https://github.com/finally-studio/looper/releases/download/v1.3.10/looper.tar.gz",
+  url "https://github.com/finally-studio/looper/releases/download/v1.3.11/looper.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "66c4a0d3b55d095ce4f2b642cad8e2dbf6a11d37f5d87d7fb9a815f401e71136"
+  sha256 "266c9735131300cb7808d01f84c6e2e6dc501c821195f7a3e04f72ff3f4bd1a5"
 
   depends_on "python@3.11"
 
