@@ -5,12 +5,12 @@ class Transpath < Formula
 
   desc "Simple file path translator between storage locations"
   homepage "https://github.com/finally-studio/transpath"
-  version "1.1.1"
+  version "1.2.0"
   license "MIT"
 
-  url "https://github.com/finally-studio/transpath/releases/download/v1.1.1/transpath.tar.gz",
+  url "https://github.com/finally-studio/transpath/releases/download/v1.2.0/transpath.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "d5f74620e2fab2d02c7d26caca1e7236b2b6711d308019958df89e4933d282a2"
+  sha256 "f0348c668237a6a8c31fb7c8963de8dff3f6dfc7f60360428147494a8ef151cc"
 
   depends_on "python@3.11"
 
