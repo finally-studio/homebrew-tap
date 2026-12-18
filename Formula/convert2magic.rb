@@ -5,12 +5,12 @@ class Convert2magic < Formula
 
   desc "Convert video, audio and image sequences with ffmpeg presets (putzfimmel's conversion engine)"
   homepage "https://github.com/finally-studio/convert2magic"
-  version "2.1.6"
+  version "2.1.7"
   license "MIT"
 
-  url "https://github.com/finally-studio/convert2magic/releases/download/v2.1.6/convert2magic.tar.gz",
+  url "https://github.com/finally-studio/convert2magic/releases/download/v2.1.7/convert2magic.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "8bf7df490e5da39d3b62dedfc11a5aa64803fb7569fddad14275cb068078d2f0"
+  sha256 "fd333cb4eadf2bed111c71ebcb557a3bc33e597713881fe1fc79f6503d94232d"
 
   depends_on "ffmpeg"
   depends_on "python@3.13"
