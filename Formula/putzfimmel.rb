@@ -5,13 +5,12 @@ class Putzfimmel < Formula
 
   desc "Tidy up project folders: pack, unpack, sweep and convert footage"
   homepage "https://github.com/finally-studio/putzfimmel"
-  version "0.8.2"
-  revision 5
+  version "0.8.3"
   license "MIT"
 
-  url "https://github.com/finally-studio/putzfimmel/releases/download/v0.8.2/putzfimmel.tar.gz",
+  url "https://github.com/finally-studio/putzfimmel/releases/download/v0.8.3/putzfimmel.tar.gz",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  sha256 "f5282dd2da31b4a52aaa08777928d69ced59993e241fa749e382f72e70394eb4"
+  sha256 "8132c41455027c985588b9793a97c7f37714982911d55b567fcaa26b7a12b540"
 
   depends_on "ffmpeg"
   depends_on "gpac" # MP4Box: `inspect` reads the mp4 colr atom with it
